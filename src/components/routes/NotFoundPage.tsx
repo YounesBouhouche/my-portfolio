@@ -6,51 +6,55 @@ export default function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-[calc(100vh-52px)] bg-background flex flex-col pt-32 pb-20 px-6 items-center">
-      
-      <div className="max-w-2xl mx-auto w-full text-center mb-12">
-        <h1 className="font-display text-8xl md:text-9xl mb-4 text-white leading-none">
-          {t("notFound.title", "404")} <span className="text-primary">/</span>
+    <div className="min-h-[calc(100vh-72px)] bg-background flex flex-col pt-32 pb-20 px-6 items-center">
+      <div className="max-w-2xl mx-auto w-full text-center mb-10">
+        <span className="section-eyebrow mb-3">404</span>
+        <h1 className="font-heading text-6xl md:text-8xl font-light mb-3 text-ink leading-none">
+          {t("notFound.title", "404")}
+          <span className="text-primary">.</span>
         </h1>
-        <p className="font-mono text-xs text-gray-500 tracking-[0.2em] uppercase">
-          PROCESS_TERMINATED
-        </p>
       </div>
 
-      <div className="max-w-2xl mx-auto w-full">
-        <div className="terminal-window chamfered-border">
-          <div className="terminal-header bg-[#111113] border-b border-gray-800 px-4 py-3 flex items-center">
-            <div className="flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f57]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-              <div className="w-3 h-3 rounded-full bg-[#28ca42]"></div>
-            </div>
-            <div className="mx-auto font-mono text-xs text-gray-500">root@younes-portfolio:~</div>
+      <div className="max-w-2xl mx-auto w-full bg-surface border border-border">
+        <div className="bg-surface-raised border-b border-border px-4 py-3 flex items-center justify-between">
+          <span className="font-mono text-xs text-primary">status: 404</span>
+          <span className="font-mono text-xs text-ink-muted" dir="ltr">
+            younes-portfolio
+          </span>
+        </div>
+
+        <div className="p-6 md:p-8 font-mono text-sm leading-relaxed text-ink-secondary">
+          <div className="mb-6 text-ink">
+            {"> "}
+            {t(
+              "notFound.message",
+              "The page you're looking for has been moved or never existed."
+            )}
           </div>
 
-          <div className="p-6 font-mono text-sm md:text-base leading-relaxed text-gray-400">
-            <div className="mb-4 text-red-400">
-              {">"} ERROR: {t("notFound.message", "The page you're looking for has been moved to /dev/null or never existed.")}
-            </div>
-            
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <button 
-                onClick={() => navigate({ to: "/" })} 
-                className="btn-primary"
-              >
-                {t("notFound.goHome", "cd ~/ (GO HOME)")}
-              </button>
-              <button 
-                onClick={() => navigate({ to: "/projects", search: { q: "", stack: "", category: "", status: "" } })} 
-                className="btn-ghost"
-              >
-                {t("notFound.goProjects", "ls projects/")}
-              </button>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/" })}
+              className="btn-solid"
+            >
+              {t("notFound.goHome", "Go Home")}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                navigate({
+                  to: "/projects",
+                  search: { q: "", stack: "", category: "", status: "" },
+                })
+              }
+              className="btn-ghost"
+            >
+              {t("notFound.goProjects", "Browse Projects")}
+            </button>
           </div>
         </div>
       </div>
-      
     </div>
   );
 }

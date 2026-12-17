@@ -1,0 +1,160 @@
+/* ============================================================
+   FEATURED PROJECT CARD — REFERENCE EDITORIAL SQUARE STYLE
+   ============================================================ */
+
+.fpc-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  group: true;
+  transition: transform 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .fpc-card--staggered {
+    margin-top: 3.5rem;
+  }
+}
+
+.fpc-card--upcoming {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fpc-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  transition: border-color 0.25s ease;
+}
+
+.fpc-card:hover .fpc-media {
+  border-color: var(--theme-primary);
+}
+
+.fpc-media-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    var(--theme-card-glow) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fpc-image-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.fpc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--theme-border);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fpc-card:hover .fpc-image {
+  transform: scale(1.03);
+}
+
+.fpc-upcoming-tag {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 5;
+  padding: 0.2rem 0.55rem;
+  background: var(--theme-bg);
+  border: 1px solid var(--theme-border-strong);
+  font-family: var(--app-font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.fpc-body {
+  padding-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fpc-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--app-font-heading);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--theme-text);
+  transition: color 0.2s ease;
+}
+
+.fpc-card:hover .fpc-title {
+  color: var(--theme-primary);
+}
+
+.fpc-desc {
+  margin: 0;
+  font-family: var(--app-font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--theme-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fpc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fpc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fpc-arrow-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--theme-border-strong);
+  background: var(--theme-surface);
+  color: var(--theme-text-secondary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fpc-card:hover .fpc-arrow-btn {
+  border-color: var(--theme-primary);
+  background: var(--theme-primary);
+  color: var(--theme-primary-ink);
+}
+
+html[dir="rtl"] .fpc-arrow-icon {
+  transform: scaleX(-1);
+}

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import "./ResourceDialog.css";
 
 interface Resource {
@@ -19,16 +20,27 @@ export default function ResourceDialog({
   skillName,
   resources = [],
 }: ResourceDialogProps) {
+  const { t } = useTranslation();
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -37,28 +49,23 @@ export default function ResourceDialog({
       <div
         className="resource-dialog-content"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={skillName}
       >
         <div className="resource-dialog-header">
           <h2 className="resource-dialog-title">
-            Resources for <span className="text-primary">{skillName}</span>
+            {t("skills.resourcesFor", "Resources for")}{" "}
+            <span className="text-primary">{skillName}</span>
           </h2>
           <button
+            type="button"
             className="resource-dialog-close"
             onClick={onClose}
             aria-label="Close dialog"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -75,15 +82,8 @@ export default function ResourceDialog({
                     className="resource-link"
                   >
                     <span>{resource.label}</span>
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
                         strokeWidth="2"
                         d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                       />
@@ -94,14 +94,14 @@ export default function ResourceDialog({
             </ul>
           ) : (
             <p className="no-resources">
-              No links available for this skill yet.
+              {t("skills.noResources", "No links available for this skill yet.")}
             </p>
           )}
         </div>
 
         <div className="resource-dialog-footer">
-          <button className="resource-dialog-done" onClick={onClose}>
-            Done
+          <button type="button" className="btn-primary" onClick={onClose}>
+            {t("skills.done", "Done")}
           </button>
         </div>
       </div>

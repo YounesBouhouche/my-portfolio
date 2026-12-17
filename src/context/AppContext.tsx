@@ -131,6 +131,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
 
 // ─── Hook ───────────────────────────────────────────────────────────────────
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAppContext(): AppContextValue {
   const ctx = useContext(AppContext);
   if (!ctx) throw new Error('useAppContext must be used within AppContextProvider');

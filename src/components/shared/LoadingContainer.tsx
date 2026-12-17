@@ -38,20 +38,18 @@ export default function LoadingContainer<T>({
   if (error) {
     return (
       <div className={`loading-container ${className || ""}`}>
-        <div className="error-container chamfered-border">
-          <div className="text-red-500 font-mono text-xl mb-2 font-bold">
-            SYSTEM FAILURE
+        <div className="error-container border border-red-500/30 bg-surface p-6 max-w-md w-full text-center">
+          <div className="text-red-500 font-mono text-xs uppercase tracking-widest mb-2 font-semibold">
+            Unable to load data
           </div>
-          <div className="text-gray-400 font-mono text-sm max-w-sm">
-            {error}
-          </div>
-          <div
-            className="mt-4 px-4 py-2 text-red-400 text-xs hover:bg-red-500/10 cursor-pointer transition-colors chamfered-border-sm"
-            style={{ '--chamfer-border-color': 'rgba(239, 68, 68, 0.3)' } as React.CSSProperties}
+          <div className="text-ink-secondary font-body text-sm mb-4">{error}</div>
+          <button
+            type="button"
+            className="btn-ghost text-xs py-2 px-4"
             onClick={() => window.location.reload()}
           >
-            RETRY_SEQUENCE
-          </div>
+            Retry
+          </button>
         </div>
       </div>
     );

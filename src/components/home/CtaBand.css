@@ -1,0 +1,96 @@
+/* ============================================================
+   EMAIL-CAPTURE CTA BAND
+   ============================================================ */
+
+.cta-band {
+  position: relative;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-band-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 70% at 50% 100%,
+    var(--theme-primary-glow) 0%,
+    var(--theme-primary-dim) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-band-content {
+  position: relative;
+  z-index: 2;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.cta-band-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--app-font-heading);
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-text);
+}
+
+.cta-band-title strong {
+  font-weight: 700;
+}
+
+.cta-band-subtitle {
+  margin: 0 auto 2rem;
+  max-width: 44ch;
+  font-family: var(--app-font-body);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--theme-text-secondary);
+}
+
+.cta-band-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 560px) {
+  .cta-band-form {
+    flex-direction: row;
+    gap: 0;
+  }
+}
+
+.cta-band-input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding-inline: 1rem;
+  background: var(--theme-bg);
+  border: 1px solid var(--theme-border-strong);
+  color: var(--theme-text);
+  font-family: var(--app-font-body);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.cta-band-input::placeholder {
+  color: var(--theme-text-muted);
+}
+
+.cta-band-input:focus {
+  border-color: var(--theme-primary);
+}
+
+.cta-band-btn {
+  height: 46px;
+}

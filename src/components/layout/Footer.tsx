@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import LogoAnimation from "../shared/LogoAnimation";
 import "./Footer.css";
@@ -43,33 +44,63 @@ const socials = [
 
 export default function Footer() {
   const { t } = useTranslation();
+  const year = new Date().getFullYear();
+
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <div className="footer-panel chamfered-border">
-          <div className="footer-brand">
-            <LogoAnimation size={44} className="footer-logo-animation" />
-            <div className="footer-brand-text">
+        <div className="footer-top">
+          <div className="footer-brand-col">
+            <div className="footer-brand">
+              <LogoAnimation size={32} className="footer-logo-animation" />
               <span className="footer-name">{t("footer.name")}</span>
-              <span className="footer-tagline">{t("footer.tagline")}</span>
             </div>
+            <p className="footer-tagline">{t("footer.tagline")}</p>
+            <nav className="footer-nav" aria-label="Footer navigation">
+              <Link to="/" className="footer-nav-link">
+                {t("nav.homeLabel", "Home")}
+              </Link>
+              <Link
+                to="/projects"
+                search={{ q: "", stack: "", category: "", status: "" }}
+                className="footer-nav-link"
+              >
+                {t("nav.projectsLabel", "Projects")}
+              </Link>
+              <Link to="/contact" className="footer-nav-link">
+                {t("nav.contactLabel", "Contact")}
+              </Link>
+              <Link to="/showroom" className="footer-nav-link">
+                {t("nav.showroomLabel", "Showroom")}
+              </Link>
+            </nav>
           </div>
 
-          <div className="footer-socials">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="footer-social-link"
-              >
-                {s.icon}
-              </a>
-            ))}
+          <div className="footer-meta-col">
+            <div className="footer-socials">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="footer-social-link"
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+            <p className="footer-copyright">
+              © {year} {t("footer.name")}. {t("footer.rights", "All rights reserved.")}
+            </p>
           </div>
         </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Wordmark */}
+      <div className="footer-wordmark-wrap" aria-hidden="true">
+        <div className="footer-wordmark">{t("footer.wordmark", "YOUNES BOUHOUCHE")}</div>
       </div>
     </footer>
   );

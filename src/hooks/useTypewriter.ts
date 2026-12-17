@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // ─── Identity States Config ──────────────────────────────────────────────────
@@ -6,9 +6,6 @@ interface TypewriterStateConfig {
   firstWordKey: string;
   secondWordKey: string;
   prefixKey: string;
-  primary: string;
-  primaryDim: string;
-  primaryGlow: string;
 }
 
 const STATES_CONFIG: TypewriterStateConfig[] = [
@@ -16,43 +13,30 @@ const STATES_CONFIG: TypewriterStateConfig[] = [
     firstWordKey: "hero.typewriter.state0.firstWord",
     secondWordKey: "hero.typewriter.state0.secondWord",
     prefixKey: "hero.typewriter.state0.prefix",
-    primary: "#0088C1",
-    primaryDim: "rgba(0, 136, 193, 0.15)",
-    primaryGlow: "rgba(0, 136, 193, 0.3)",
   },
   {
     firstWordKey: "hero.typewriter.state1.firstWord",
     secondWordKey: "hero.typewriter.state1.secondWord",
     prefixKey: "hero.typewriter.state1.prefix",
-    primary: "#38a755",
-    primaryDim: "rgba(56, 167, 85, 0.15)",
-    primaryGlow: "rgba(56, 167, 85, 0.3)",
   },
   {
     firstWordKey: "hero.typewriter.state2.firstWord",
     secondWordKey: "hero.typewriter.state2.secondWord",
     prefixKey: "hero.typewriter.state2.prefix",
-    primary: "#00d8ff",
-    primaryDim: "rgba(0, 216, 255, 0.15)",
-    primaryGlow: "rgba(0, 216, 255, 0.3)",
   },
   {
     firstWordKey: "hero.typewriter.state3.firstWord",
     secondWordKey: "hero.typewriter.state3.secondWord",
     prefixKey: "hero.typewriter.state3.prefix",
-    primary: "#ff3225",
-    primaryDim: "rgba(255, 50, 37, 0.15)",
-    primaryGlow: "rgba(255, 50, 37, 0.3)",
   },
 ];
 
 // ─── Timing (ms) ─────────────────────────────────────────────────────────────
-const TYPE_SPEED = 80;
-const ERASE_SPEED = 40;
-const PAUSE_AFTER_TYPED = 2200;
-const GAP_BEFORE_NEXT = 300;
+const TYPE_SPEED = 70;
+const ERASE_SPEED = 36;
+const PAUSE_AFTER_TYPED = 2400;
+const GAP_BEFORE_NEXT = 320;
 
-// ─── Phase ───────────────────────────────────────────────────────────────────
 type Phase =
   | "typing-first"
   | "typing-second"
@@ -61,145 +45,122 @@ type Phase =
   | "erasing-first"
   | "gap";
 
-// ─── Hook ─────────────────────────────────────────────────────────────────────
+/**
+ * Splits a string into grapheme clusters using Intl.Segmenter so Arabic
+ * diacritics / ligatures and multi-codepoint glyphs never split mid-cluster.
+ */
+function splitGraphemes(text: string, locale: string): string[] {
+  if (!text) return [];
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    const segmenter = new Intl.Segmenter(locale, { granularity: "grapheme" });
+    return Array.from(segmenter.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
 export interface TypewriterResult {
   displayedFirst: string;
   displayedSecond: string;
   prefix: string;
-  /** true when typing is fully complete — gates the underline animation */
   isTypingComplete: boolean;
-  /** which word the cursor is currently active on */
   cursorOn: "first" | "second" | "none";
-  /** Current state's color values — apply these as inline CSS vars on the hero
-   *  section element so they are scoped to the hero only, not the whole page. */
-  colors: {
-    primary: string;
-    primaryDim: string;
-    primaryGlow: string;
-  };
 }
 
 export function useTypewriter(): TypewriterResult {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language || "en";
+
   const [stateIndex, setStateIndex] = useState(0);
-  // Pre-populate state0 defaults so the h1 has content on first paint (LCP fix).
-  // The language-switch effect below resets these if the locale differs.
-  const [displayedFirst, setDisplayedFirst] = useState("YOUNES");
-  const [displayedSecond, setDisplayedSecond] = useState("BOUHOUCHE.");
   const [phase, setPhase] = useState<Phase>("pause");
 
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const config = STATES_CONFIG[stateIndex];
+  const fullFirst = t(config.firstWordKey);
+  const fullSecond = t(config.secondWordKey);
+  const prefix = t(config.prefixKey);
 
-  // Resolve translated strings reactively
-  const current = {
-    firstWord: t(config.firstWordKey),
-    secondWord: t(config.secondWordKey),
-    prefix: t(config.prefixKey),
-    primary: config.primary,
-    primaryDim: config.primaryDim,
-    primaryGlow: config.primaryGlow,
-  };
+  const firstGraphemes = useMemo(
+    () => splitGraphemes(fullFirst, locale),
+    [fullFirst, locale]
+  );
+  const secondGraphemes = useMemo(
+    () => splitGraphemes(fullSecond, locale),
+    [fullSecond, locale]
+  );
 
-  // Reset/Restart typing animation if language switches and values change
+  // Store grapheme counts instead of slicing inside setState updaters (StrictMode-safe)
+  const [firstCount, setFirstCount] = useState(firstGraphemes.length);
+  const [secondCount, setSecondCount] = useState(secondGraphemes.length);
+
+  // Reset cleanly on language or state string change
   useEffect(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDisplayedFirst("");
-    setDisplayedSecond("");
-    setPhase("typing-first");
-  }, [current.firstWord, current.secondWord]);
+    setStateIndex(0);
+    setFirstCount(splitGraphemes(t(STATES_CONFIG[0].firstWordKey), locale).length);
+    setSecondCount(splitGraphemes(t(STATES_CONFIG[0].secondWordKey), locale).length);
+    setPhase("pause");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
 
   useEffect(() => {
-    const schedule = (fn: () => void, delay: number) => {
-      timeoutRef.current = setTimeout(fn, delay);
-    };
+    let delay = TYPE_SPEED;
+    if (phase === "pause") delay = PAUSE_AFTER_TYPED;
+    else if (phase === "erasing-first" || phase === "erasing-second") delay = ERASE_SPEED;
+    else if (phase === "gap") delay = GAP_BEFORE_NEXT;
 
-    const tick = () => {
+    const timer = window.setTimeout(() => {
       switch (phase) {
-        // ── Type the first word ──────────────────────────────────────────────
         case "typing-first": {
-          setDisplayedFirst((prev) => {
-            const next = current.firstWord.slice(0, prev.length + 1);
-            if (next === current.firstWord) {
-              schedule(() => setPhase("typing-second"), TYPE_SPEED);
-            } else {
-              schedule(tick, TYPE_SPEED);
-            }
-            return next;
-          });
+          if (firstCount < firstGraphemes.length) {
+            setFirstCount((c) => c + 1);
+          } else {
+            setPhase("typing-second");
+          }
           break;
         }
-
-        // ── Type the second word ─────────────────────────────────────────────
         case "typing-second": {
-          setDisplayedSecond((prev) => {
-            const next = current.secondWord.slice(0, prev.length + 1);
-            if (next === current.secondWord) {
-              schedule(() => setPhase("pause"), TYPE_SPEED);
-            } else {
-              schedule(tick, TYPE_SPEED);
-            }
-            return next;
-          });
+          if (secondCount < secondGraphemes.length) {
+            setSecondCount((c) => c + 1);
+          } else {
+            setPhase("pause");
+          }
           break;
         }
-
-        // ── Pause while fully typed ──────────────────────────────────────────
         case "pause": {
-          schedule(() => setPhase("erasing-second"), PAUSE_AFTER_TYPED);
+          setPhase("erasing-second");
           break;
         }
-
-        // ── Erase the second word ────────────────────────────────────────────
         case "erasing-second": {
-          setDisplayedSecond((prev) => {
-            const next = prev.slice(0, -1);
-            if (next.length === 0) {
-              schedule(() => setPhase("erasing-first"), ERASE_SPEED);
-            } else {
-              schedule(tick, ERASE_SPEED);
-            }
-            return next;
-          });
+          if (secondCount > 0) {
+            setSecondCount((c) => c - 1);
+          } else {
+            setPhase("erasing-first");
+          }
           break;
         }
-
-        // ── Erase the first word ─────────────────────────────────────────────
         case "erasing-first": {
-          setDisplayedFirst((prev) => {
-            const next = prev.slice(0, -1);
-            if (next.length === 0) {
-              schedule(() => setPhase("gap"), ERASE_SPEED);
-            } else {
-              schedule(tick, ERASE_SPEED);
-            }
-            return next;
-          });
+          if (firstCount > 0) {
+            setFirstCount((c) => c - 1);
+          } else {
+            setPhase("gap");
+          }
           break;
         }
-
-        // ── Brief gap then advance to the next state ─────────────────────────
         case "gap": {
-          schedule(() => {
-            setStateIndex((i) => (i + 1) % STATES_CONFIG.length);
-            setPhase("typing-first");
-          }, GAP_BEFORE_NEXT);
+          setStateIndex((i) => (i + 1) % STATES_CONFIG.length);
+          setFirstCount(0);
+          setSecondCount(0);
+          setPhase("typing-first");
           break;
         }
       }
-    };
+    }, delay);
 
-    tick();
+    return () => window.clearTimeout(timer);
+  }, [phase, firstCount, secondCount, firstGraphemes.length, secondGraphemes.length]);
 
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, stateIndex, current.firstWord, current.secondWord]);
+  const displayedFirst = firstGraphemes.slice(0, firstCount).join("");
+  const displayedSecond = secondGraphemes.slice(0, secondCount).join("");
 
   const isTypingComplete = phase === "pause";
-
   const cursorOn: TypewriterResult["cursorOn"] =
     phase === "typing-first" || phase === "erasing-first"
       ? "first"
@@ -210,13 +171,8 @@ export function useTypewriter(): TypewriterResult {
   return {
     displayedFirst,
     displayedSecond,
-    prefix: current.prefix,
+    prefix,
     isTypingComplete,
     cursorOn,
-    colors: {
-      primary: current.primary,
-      primaryDim: current.primaryDim,
-      primaryGlow: current.primaryGlow,
-    },
   };
 }
