@@ -24,18 +24,18 @@
       },
       "state1": {
         "prefix": "I BUILD FOR",
-        "firstWord": "ANDROID",
-        "secondWord": "NATIVE APPS."
+        "firstWord": "NATIVE",
+        "secondWord": "Mobile Apps."
       },
       "state2": {
         "prefix": "I'M ALSO A",
-        "firstWord": "REACT",
-        "secondWord": "DEVELOPER."
+        "firstWord": "FRONT-END",
+        "secondWord": "Developer."
       },
       "state3": {
         "prefix": "CURRENTLY INTO",
-        "firstWord": "AI & MACHINE",
-        "secondWord": "LEARNING."
+        "firstWord": "Artificial",
+        "secondWord": "Intelligence."
       }
     }
   },
@@ -88,7 +88,7 @@
     "view_project": "View Project"
   },
   "whyPartner": {
-    "eyebrow": "Engineering Principles",
+    "eyebrow": "Engineering behind the craft",
     "headingPrefix": "Why Partner",
     "headingStrong": "With Me?",
     "card1": {
@@ -137,7 +137,7 @@
     "done": "Done"
   },
   "milestones": {
-    "eyebrow": "Experience & Education",
+    "eyebrow": "Experience",
     "headingPrefix": "Professional",
     "headingStrong": "Milestones & Impact",
     "experienceTag": "Experience"

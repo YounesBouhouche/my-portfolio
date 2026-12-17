@@ -23,24 +23,24 @@
         "secondWord": "بوحــوش."
       },
       "state1": {
-        "prefix": "أبني تطبيقات",
-        "firstWord": "ANDROID",
-        "secondWord": "أصلية."
+        "prefix": "أبني",
+        "firstWord": "تطبيقات",
+        "secondWord": "جوال أصليــة."
       },
       "state2": {
-        "prefix": "كذلك، مطــور",
-        "firstWord": "REACT",
-        "secondWord": "-ويب-."
+        "prefix": "كذلك، أصمــم",
+        "firstWord": "مواقـــع",
+        "secondWord": "ويـــب."
       },
       "state3": {
-        "prefix": "حاليا، أستكشف مجــال",
-        "firstWord": "تعلــم",
-        "secondWord": "الآلـة."
+        "prefix": "حاليا، أستكشــف مجــال",
+        "firstWord": "الذكــاء",
+        "secondWord": "الاصطناعي."
       }
     }
   },
   "projects": {
-    "eyebrow": "أعمال مختارة",
+    "eyebrow": "أعمال مختــارة",
     "archiveEyebrow": "أرشيف المشاريع",
     "headingPrefix": "المختارات من",
     "headingStrong": "مشاريعي",
@@ -55,7 +55,7 @@
     "countSingle": "مشروع",
     "countPlural": "مشاريع",
     "lastSync": "آخر مزامنة",
-    "upcoming": "قريباً",
+    "upcoming": "قريبـاً",
     "completed": "مكتمل",
     "inProgress": "قيد التطوير",
     "projectInfo": "معلومات المشروع",
@@ -88,9 +88,9 @@
     "view_project": "ألق نظــرة"
   },
   "whyPartner": {
-    "eyebrow": "مبادئ الهندسة",
+    "eyebrow": "الهندسة وراء الحرفـــة",
     "headingPrefix": "لماذا تتعاون",
-    "headingStrong": "معي؟",
+    "headingStrong": "معـــي؟",
     "card1": {
       "title": "تطبيقات Android وKMP أصلية",
       "desc": "بنية نظيفة وJetpack Compose وKotlin Multiplatform لأداء سلس واستجابة عالية."
@@ -137,7 +137,7 @@
     "done": "تم"
   },
   "milestones": {
-    "eyebrow": "الخبرة والتعليم",
+    "eyebrow": "الخبرة",
     "headingPrefix": "محطات",
     "headingStrong": "وإنجازات مهنية",
     "experienceTag": "خبرة"

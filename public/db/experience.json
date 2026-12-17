@@ -3,18 +3,28 @@
     "company": "HydraPHARM",
     "role": "Intern",
     "date": "Sept. 2026",
-    "description": "Worked on a project to develop a web application for managing "
+    "description": "Developed a centralized digital solution for dangerous situations and risky behaviors reports management.",
+    "items": [
+      "SSO Authentification using Keycloak (OIDC).",
+      "Backend using ExpressJS and PostgreSQL for data-storage.",
+      "Dashboard with role-based access using Angular.",
+      "Auto-escalation, real-time updates and monthly reports generation using node-cron jobs.",
+      "Notifications push using FCM.",
+      "MCP Server for A1 agents integration with dual support for stdio and HTTP-SSE."
+    ]
   },
   {
     "company": "AlphaBit Club",
     "role": "Member",
     "date": "Sept. 2024 - Present",
-    "description": "Involved in the club centered around Competitive Programming"
+    "description": "Involved in the club centered around Competitive Programming",
+    "items": []
   },
   {
     "company": "GDSC Sidi Bel Abbes",
     "role": "Member",
     "date": "Sept. 2023 - May 2024",
-    "description": "Involved in the club centered around Competitive Programming"
+    "description": "Involved in the club centered around Competitive Programming",
+    "items": []
   }
 ]

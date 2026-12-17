@@ -44,8 +44,8 @@ const socials = [
   },
   {
     label: "Email",
-    handle: "y.bouhouche@esi-sba.dz",
-    url: "mailto:y.bouhouche@esi-sba.dz",
+    handle: "younes.bouhouche12@gmail.com",
+    url: "mailto:younes.bouhouche12@gmail.com",
     icon: (
       <svg
         width="20"

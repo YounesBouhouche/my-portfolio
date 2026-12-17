@@ -148,6 +148,10 @@ html[dir="rtl"] .hero-gradient-overlay {
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[lang="ar"] .hero-prefix {
+  letter-spacing: normal;
+}
+
 .hero-prefix--exiting {
   opacity: 0;
   transform: translateY(-100%);

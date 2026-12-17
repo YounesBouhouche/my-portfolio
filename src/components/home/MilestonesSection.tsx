@@ -11,6 +11,7 @@ interface TimelineEntry {
   title: string;
   subtitle: string;
   description: string;
+  items: string[];
 }
 
 export default function MilestonesSection() {
@@ -29,6 +30,7 @@ export default function MilestonesSection() {
       title: `${exp.role} - ${exp.company}`,
       subtitle: t("milestones.experienceTag", "Experience"),
       description: exp.description,
+      items: exp.items,
     })),
   ];
 
@@ -63,6 +65,13 @@ export default function MilestonesSection() {
                     </div>
                     <h3 className="milestone-title">{item.title}</h3>
                     <p className="milestone-desc">{item.description}</p>
+                    {item.items.length > 0 && (
+                      <ul className="milestone-items">
+                        {item.items.map((i, idx) => (
+                          <li key={idx}>{i}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 ))}
               </div>
