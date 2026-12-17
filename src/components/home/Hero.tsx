@@ -1,108 +1,107 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import useQueryFetch from "../../hooks/useFetch";
-import type { Library } from "../../types/Library";
 import { useTypewriter } from "../../hooks/useTypewriter";
+import { useParallax } from "../../hooks/useParallax";
+import TextureHook from "../shared/TextureHook";
 import "./Hero.css";
 
 export default function Hero() {
   const { t } = useTranslation();
-  const [libraries] = useQueryFetch<Library[]>("/db/libraries.json", "libraries");
-
-  const { displayedFirst, displayedSecond, prefix, isTypingComplete, cursorOn, colors } =
+  const portraitOffset = useParallax(0.14);
+  const { displayedFirst, displayedSecond, prefix, cursorOn, isTypingComplete } =
     useTypewriter();
 
+  const [displayedPrefix, setDisplayedPrefix] = useState(prefix);
+  const [prefixPhase, setPrefixPhase] = useState<"idle" | "exiting" | "entering">("idle");
+
+  useEffect(() => {
+    if (prefix === displayedPrefix) return;
+
+    setPrefixPhase("exiting");
+    const exitTimer = window.setTimeout(() => {
+      setDisplayedPrefix(prefix);
+      setPrefixPhase("entering");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setPrefixPhase("idle");
+        });
+      });
+    }, 180);
+
+    return () => window.clearTimeout(exitTimer);
+  }, [prefix, displayedPrefix]);
+
   return (
-    <section
-      className="hero-section"
-      style={{
-        "--color-primary": colors.primary,
-        "--color-primary-dim": colors.primaryDim,
-        "--color-primary-glow": colors.primaryGlow,
-      } as React.CSSProperties}
-    >
-      {/* Background Grid Pattern */}
-      <div className="hero-grid-pattern" aria-hidden="true" />
+    <section className="hero-section">
+      {/* Empty hook for custom background texture */}
+      <TextureHook slot="hero" className="hero-texture-slot" />
 
-      <img
-        src="/assets/png/me_new.webp"
-        alt=""
-        className="hero-bg-img"
-        aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
-      />
-
-      {/* Multi-layer gradient overlay */}
-      <div className="hero-gradient-overlay" aria-hidden="true" />
-
-      {/* Blurred glow orb — sits behind the portrait */}
+      {/* Atmospheric blue radial glow behind portrait */}
       <div className="hero-glow-orb" aria-hidden="true" />
 
-      <div className="hero-container">
-        {/* Left Aligned Content Stack */}
-        <div className="hero-content-stack">
-
-          {/* Prefix label — changes with each typewriter state */}
-          <div className="hero-prefix">
-            {prefix}
-          </div>
-
-          {/* Name / Role Block */}
-          <h1 className={`hero-name${isTypingComplete ? " typing-complete" : ""}`}>
-            <div className="hero-firstname">
-              {displayedFirst}
-              {cursorOn === "first" && <span className="cursor-blink" aria-hidden="true" />}
-            </div>
-            <div className="hero-lastname">
-              {displayedSecond}
-              {cursorOn === "second" && <span className="cursor-blink" aria-hidden="true" />}
-              {cursorOn === "none" && isTypingComplete && <span className="cursor-blink" aria-hidden="true" />}
-            </div>
-          </h1>
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="hero-cta-group">
-          <a href="/assets/cv/document.pdf" target="_blank" rel="noreferrer" className="btn-ghost">
-            {t("hero.cvButton", "DOWNLOAD CV")}
-          </a>
-          <Link to="/contact" className="btn-primary filled">
-            {t("hero.cta", "GET IN TOUCH")}
-          </Link>
-        </div>
+      {/* Portrait on end side with subtle parallax */}
+      <div
+        className="hero-portrait-wrap"
+        style={{ transform: `translate3d(0, ${portraitOffset * 0.4}px, 0)` }}
+        aria-hidden="true"
+      >
+        <img
+          src="/assets/png/me_new.webp"
+          alt=""
+          className="hero-bg-img"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
 
-      {/* Libraries Bottom Ribbon */}
-      {libraries && libraries.length > 0 && (
-        <div className="hero-ribbon">
-          <div className="hero-ribbon-marquee animate-marquee">
-            {[...libraries, ...libraries, ...libraries].map((lib, idx) => (
-              <a
-                key={idx}
-                href={lib.url}
-                target="_blank"
-                rel="noreferrer"
-                className="hero-ribbon-link"
-                title={lib.name}
-              >
-                {lib.icon && (
-                  <img
-                    src={lib.icon}
-                    alt={lib.name}
-                    className="hero-ribbon-image"
-                    loading="lazy"
-                    decoding="async"
-                    width="32"
-                    height="32"
-                  />
+      {/* Gradient readability vignette */}
+      <div className="hero-gradient-overlay" aria-hidden="true" />
+
+      <div className="hero-container">
+        <div className="hero-content-stack">
+          {/* Sliding up/down + fade in/out prefix label */}
+          <div className="hero-prefix-mask" aria-live="polite">
+            <div className={`hero-prefix hero-prefix--${prefixPhase}`}>
+              {displayedPrefix}
+            </div>
+          </div>
+
+          {/* Fixed-size typewriter headline container — separate lines, zero layout shift */}
+          <div className="hero-headline-box">
+            <h1 className="hero-headline" aria-label={`${displayedFirst} ${displayedSecond}`}>
+              <span className="hero-headline-line hero-headline-light">
+                {displayedFirst}
+                {cursorOn === "first" && <span className="cursor-blink" aria-hidden="true" />}
+              </span>
+              <span className="hero-headline-line hero-headline-bold">
+                {displayedSecond}
+                {(cursorOn === "second" || (cursorOn === "none" && isTypingComplete)) && (
+                  <span className="cursor-blink" aria-hidden="true" />
                 )}
-              </a>
-            ))}
+              </span>
+            </h1>
+          </div>
+
+          {/* Existing role / bio subtitle */}
+          <p className="hero-subtitle">{t("hero.role")}</p>
+
+          {/* Two-button CTA row matching reference */}
+          <div className="hero-cta-group">
+            <Link to="/contact" className="btn-solid">
+              {t("hero.cta", "Get in touch")}
+            </Link>
+            <a
+              href="/assets/cv/document.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost"
+            >
+              {t("hero.cvButton", "Download CV")}
+            </a>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

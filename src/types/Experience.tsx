@@ -3,4 +3,5 @@ export interface Experience {
   role: string;
   date: string;
   description: string;
+  items: string[];
 }

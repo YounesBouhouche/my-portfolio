@@ -2,10 +2,16 @@
   "nav": {
     "home": "01/الرئيسيـة",
     "projects": "02/مشاريعــي",
-    "contact": "03/تواصــل معي"
+    "contact": "03/تواصــل معي",
+    "homeLabel": "الرئيسية",
+    "projectsLabel": "المشاريع",
+    "contactLabel": "تواصل معي",
+    "showroomLabel": "المعرض",
+    "lightMode": "فاتح",
+    "darkMode": "داكن"
   },
   "hero": {
-    "role": "طالب علوم الحاسوب / مطور أندرويد وReact",
+    "role": "طالب علوم الحاسوب / مطور ويب وجوال",
     "cta": "تواصــل معي",
     "cvButton": "حمـــل سيرتــي الذاتيــة",
     "firstName": "يونــس",
@@ -17,27 +23,52 @@
         "secondWord": "بوحــوش."
       },
       "state1": {
-        "prefix": "أبني تطبيقات",
-        "firstWord": "ANDROID",
-        "secondWord": "أصلية."
+        "prefix": "أبني",
+        "firstWord": "تطبيقات",
+        "secondWord": "جوال أصليــة."
       },
       "state2": {
-        "prefix": "كذلك، مطــور",
-        "firstWord": "REACT",
-        "secondWord": "-ويب-."
+        "prefix": "كذلك، أصمــم",
+        "firstWord": "مواقـــع",
+        "secondWord": "ويـــب."
       },
       "state3": {
-        "prefix": "حاليا، أستكشف مجــال",
-        "firstWord": "تعلــم",
-        "secondWord": "الآلـة."
+        "prefix": "حاليا، أستكشــف مجــال",
+        "firstWord": "الذكــاء",
+        "secondWord": "الاصطناعي."
       }
     }
   },
   "projects": {
+    "eyebrow": "أعمال مختــارة",
+    "archiveEyebrow": "أرشيف المشاريع",
+    "headingPrefix": "المختارات من",
+    "headingStrong": "مشاريعي",
     "title": "المختــارات من مشاريــعي",
     "subtitle": "حياك الله فـي معرض أعمالي، حيث أشارك أهم مشاريعي وتجاربي.",
     "searchPlaceholder": "ابحث بالاسم أو التقنية...",
     "filterAll": "الكل",
+    "categoryLabel": "التصنيف",
+    "statusLabel": "الحالة",
+    "stackLabel": "التقنيات",
+    "filters": "الفلاتر",
+    "countSingle": "مشروع",
+    "countPlural": "مشاريع",
+    "lastSync": "آخر مزامنة",
+    "upcoming": "قريبـاً",
+    "completed": "مكتمل",
+    "inProgress": "قيد التطوير",
+    "projectInfo": "معلومات المشروع",
+    "released": "تاريخ الإصدار",
+    "started": "تاريخ البدء",
+    "githubStats": "إحصاءات GitHub",
+    "stars": "النجوم",
+    "language": "اللغة",
+    "requirements": "المتطلبات",
+    "links": "روابط",
+    "features": "المميزات",
+    "screenshots": "لقطات الشاشة",
+    "infoFab": "التفاصيل",
     "noResults": "لا توجد مشاريع تطابق البحث.",
     "clearFilters": "مسح الفلاتر",
     "viewDetails": "عرض التفاصيل",
@@ -56,7 +87,41 @@
     "access_denied": "عذرا، لا يمكنك المعاينة حاليا",
     "view_project": "ألق نظــرة"
   },
+  "whyPartner": {
+    "eyebrow": "الهندسة وراء الحرفـــة",
+    "headingPrefix": "لماذا تتعاون",
+    "headingStrong": "معـــي؟",
+    "card1": {
+      "title": "تطبيقات Android وKMP أصلية",
+      "desc": "بنية نظيفة وJetpack Compose وKotlin Multiplatform لأداء سلس واستجابة عالية."
+    },
+    "card2": {
+      "title": "دقة تطوير الويب بـ React",
+      "desc": "واجهات TypeScript آمنة ومرتبطة بواجهات برمجة مرنة وأنظمة تصميم متجاوبة."
+    },
+    "card3": {
+      "title": "أنظمة قابلة للصيانة والتوسع",
+      "desc": "شفرة معيارية وإدارة حالة واضحة وانضباط هندسي يسهل عمل الفرق."
+    },
+    "card4": {
+      "title": "تجربة ثنائية اللغة وسهلة الوصول",
+      "desc": "دعم متكامل للغة العربية RTL والإنجليزية LTR مع تنقل بلوحة المفاتيح وحركة مدروسة."
+    }
+  },
+  "github": {
+    "eyebrow": "النشاط البرمجي",
+    "headingPrefix": "مساهمات",
+    "headingStrong": "GitHub",
+    "lastYear": "مساهمة خلال العام الماضي",
+    "unavailable": "تعذر تحميل مخطط مساهمات GitHub حالياً.",
+    "visitProfile": "زيارة حساب GitHub",
+    "contributionsOn": "مساهمة في",
+    "hoverHint": "مرر المؤشر على أي مربع لعرض نشاط اليوم",
+    "less": "أقل",
+    "more": "أكثر"
+  },
   "skills": {
+    "eyebrow": "المهارات التقنية",
     "title": "مهـاراتـــي",
     "languages": "لغــات البرمجـــة",
     "frameworks": "إطــارات العمـــل",
@@ -66,13 +131,30 @@
     "expert": "خبيــر",
     "advanced": "متقـــدم",
     "intermediate": "متوســـط",
-    "beginner": "مبتـــدئ"
+    "beginner": "مبتـــدئ",
+    "resourcesFor": "مصادر تعلم",
+    "noResources": "لا توجد روابط متاحة لهذه المهارة حالياً.",
+    "done": "تم"
+  },
+  "milestones": {
+    "eyebrow": "الخبرة",
+    "headingPrefix": "محطات",
+    "headingStrong": "وإنجازات مهنية",
+    "experienceTag": "خبرة"
+  },
+  "ctaBand": {
+    "headingPrefix": "لنبني معاً",
+    "headingStrong": "منتجاً قابلاً للتوسع.",
+    "subtitle": "ألديــك فكـــرة مشروع مــا تجول في دمــاغك؟ تواصـــل معــي لننـــاقشهــا معـــا.",
+    "placeholder": "البريد الإلكتروني"
   },
   "contact": {
+    "eyebrow": "ابدأ المحادثة",
     "title": "تواصـل معــي",
     "subtitle": "أترغب في عرض مشروع علي؟ أو فقط تريد إلقاء السلام؟ تفضل بكتابة ما يجول بخاطرك، أو تواصل معي عبر الروابط التالية:",
+    "channelTitle": "رسالة-مباشرة",
     "welcome1": "> فتحت قناة آمنة بيننا، ارسل ما شئــت",
-    "welcome2": "> أكتب جوابك ثم اضغط (رجوع) للمواصلـة",
+    "welcome2": "> أكتب جوابك ثم اضغط (إدخال) للمواصلـة",
     "prompt1": "> ما اسمك الكريــم؟",
     "prompt2": "> بريدك الإلكتروني؟",
     "prompt3": "> ما الذي يشغل تفكيرك؟",
@@ -82,12 +164,19 @@
     "errorNetwork": "✗ فشل الإرسال. تحقق من اتصالك وأعد المحاولة.",
     "errorMissing": "✗ هذا الحقل مطلوب.",
     "retry": "إعادة المحاولة",
+    "sendAnother": "إرسال رسالة أخرى",
     "submit": "إرســال",
     "goHome": "عــد إلى الصفحة الرئيسيــة",
     "name": "الإسم",
     "email": "البريد الإلكتروني",
     "message": "الرسالة",
-    "press_enter": "إضغط (رجوع)"
+    "press_enter": "إضغط (إدخال)"
+  },
+  "showroom": {
+    "eyebrow": "الأرشيف البصري",
+    "headingPrefix": "معرض",
+    "headingStrong": "التصميم",
+    "subtitle": "مجموعة مختارة من الرسومات المتجهة والتجارب البصرية."
   },
   "education": {
     "title": "التعليــم"
@@ -98,9 +187,10 @@
     "appearSection": "المظهر",
     "langSection": "اللغة",
     "copySection": "نسخ",
-    "goWork": "الذهاب إلى العمل",
+    "goWork": "الذهاب إلى الرئيسية",
     "goProjects": "الذهاب إلى المشاريع",
     "goContact": "الذهاب إلى التواصل",
+    "goShowroom": "الذهاب إلى المعرض",
     "toggleTheme": "تبديل المظهر",
     "switchAr": "التحويل إلى العربية",
     "switchEn": "التحويل إلى الإنجليزية",
@@ -112,11 +202,13 @@
   },
   "footer": {
     "name": "يونــس بوحــــوش",
-    "tagline": "أبني تطبيقات Android وWeb."
+    "tagline": "أبني تطبيقات Android وWeb.",
+    "wordmark": "يونــس بوحــوش",
+    "rights": "جميع الحقوق محفوظة."
   },
   "notFound": {
     "title": "404",
-    "message": "الصفحة التي تبحث عنها انتقلت إلى /dev/null أو لم تكن موجودة أصلاً.",
+    "message": "الصفحة التي تبحث عنها انتقلت أو لم تعد موجودة.",
     "goHome": "العودة للرئيسية",
     "goProjects": "عرض المشاريع"
   }

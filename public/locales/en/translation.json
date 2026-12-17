@@ -1,11 +1,17 @@
 {
   "nav": {
-    "home": "01/home",
-    "projects": "02/PROJECTS",
-    "contact": "03/CONTACT"
+    "home": "01/Home",
+    "projects": "02/Projects",
+    "contact": "03/Contact",
+    "homeLabel": "Home",
+    "projectsLabel": "Projects",
+    "contactLabel": "Contact",
+    "showroomLabel": "Showroom",
+    "lightMode": "Light",
+    "darkMode": "Dark"
   },
   "hero": {
-    "role": "3RD YEAR CS STUDENT / ANDROID & REACT DEVELOPER",
+    "role": "Computer Science Student / Web and Mobile Developer",
     "cta": "GET IN TOUCH",
     "cvButton": "DOWNLOAD CV",
     "firstName": "Younes",
@@ -18,26 +24,51 @@
       },
       "state1": {
         "prefix": "I BUILD FOR",
-        "firstWord": "ANDROID",
-        "secondWord": "NATIVE APPS."
+        "firstWord": "NATIVE",
+        "secondWord": "Mobile Apps."
       },
       "state2": {
         "prefix": "I'M ALSO A",
-        "firstWord": "REACT",
-        "secondWord": "DEVELOPER."
+        "firstWord": "FRONT-END",
+        "secondWord": "Developer."
       },
       "state3": {
         "prefix": "CURRENTLY INTO",
-        "firstWord": "AI & MACHINE",
-        "secondWord": "LEARNING."
+        "firstWord": "Artificial",
+        "secondWord": "Intelligence."
       }
     }
   },
   "projects": {
+    "eyebrow": "Selected Work",
+    "archiveEyebrow": "Project Archive",
+    "headingPrefix": "Featured",
+    "headingStrong": "Projects",
     "title": "Featured Projects",
     "subtitle": "A collection of my recent work, side projects, and experiments.",
     "searchPlaceholder": "Search projects by name or technology...",
     "filterAll": "ALL",
+    "categoryLabel": "Category",
+    "statusLabel": "Status",
+    "stackLabel": "Stack",
+    "filters": "Filters",
+    "countSingle": "Project",
+    "countPlural": "Projects",
+    "lastSync": "Last Sync",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "projectInfo": "Project Info",
+    "released": "Released",
+    "started": "Started",
+    "githubStats": "GitHub Stats",
+    "stars": "Stars",
+    "language": "Language",
+    "requirements": "Requirements",
+    "links": "Links",
+    "features": "Features",
+    "screenshots": "Screenshots",
+    "infoFab": "Info",
     "noResults": "No projects found matching your criteria.",
     "clearFilters": "CLEAR FILTERS",
     "viewDetails": "VIEW DETAILS",
@@ -56,7 +87,41 @@
     "access_denied": "Access Denied",
     "view_project": "View Project"
   },
+  "whyPartner": {
+    "eyebrow": "Engineering behind the craft",
+    "headingPrefix": "Why Partner",
+    "headingStrong": "With Me?",
+    "card1": {
+      "title": "Native Android & KMP Craft",
+      "desc": "Clean Architecture, Jetpack Compose, and Kotlin Multiplatform apps built for smooth 60fps performance."
+    },
+    "card2": {
+      "title": "Full-Stack Web Precision",
+      "desc": "Type-safe React and TypeScript interfaces paired with resilient APIs and responsive design systems."
+    },
+    "card3": {
+      "title": "Maintainable Systems",
+      "desc": "Modular codebases, predictable state management, and strict build discipline that scale with teams."
+    },
+    "card4": {
+      "title": "Bilingual & Accessible UX",
+      "desc": "First-class RTL Arabic and LTR English support, keyboard navigation, and intentional motion."
+    }
+  },
+  "github": {
+    "eyebrow": "Open Source Activity",
+    "headingPrefix": "GitHub",
+    "headingStrong": "Contributions",
+    "lastYear": "contributions in the last year",
+    "unavailable": "Live GitHub contribution graph is currently unavailable.",
+    "visitProfile": "View GitHub Profile",
+    "contributionsOn": "contributions on",
+    "hoverHint": "Hover any square to inspect daily activity",
+    "less": "Less",
+    "more": "More"
+  },
   "skills": {
+    "eyebrow": "Technical Stack",
     "title": "Skills",
     "languages": "LANGUAGES",
     "frameworks": "FRAMEWORKS",
@@ -66,11 +131,28 @@
     "expert": "Expert",
     "advanced": "Advanced",
     "intermediate": "Intermediate",
-    "beginner": "Beginner"
+    "beginner": "Beginner",
+    "resourcesFor": "Resources for",
+    "noResources": "No links available for this skill yet.",
+    "done": "Done"
+  },
+  "milestones": {
+    "eyebrow": "Experience",
+    "headingPrefix": "Professional",
+    "headingStrong": "Milestones & Impact",
+    "experienceTag": "Experience"
+  },
+  "ctaBand": {
+    "headingPrefix": "Let’s build",
+    "headingStrong": "something scalable.",
+    "subtitle": "Have a project idea in mind? Enter your email to start the conversation.",
+    "placeholder": "Email address"
   },
   "contact": {
+    "eyebrow": "Start a Conversation",
     "title": "CONTACT",
     "subtitle": "Have a project, collaboration, or just want to say hello? Open a connection below or send a message.",
+    "channelTitle": "direct-message",
     "welcome1": "> Secure channel open. Fill the form to initiate contact.",
     "welcome2": "> Type your response and press [ENTER] to proceed.",
     "prompt1": "> WHO ARE YOU?",
@@ -82,12 +164,19 @@
     "errorNetwork": "✗ TRANSMISSION FAILED. CHECK YOUR CONNECTION AND RETRY.",
     "errorMissing": "✗ THIS FIELD IS REQUIRED.",
     "retry": "RETRY",
+    "sendAnother": "Send another",
     "submit": "SEND",
-    "goHome": "cd ~/ (GO HOME)",
+    "goHome": "Go Home",
     "name": "Name",
     "email": "Email",
     "message": "Message",
     "press_enter": "PRESS [ENTER]"
+  },
+  "showroom": {
+    "eyebrow": "Visual Archive",
+    "headingPrefix": "Design",
+    "headingStrong": "Showroom",
+    "subtitle": "A curated collection of vector art, illustrations, and design experiments."
   },
   "education": {
     "title": "Education"
@@ -98,9 +187,10 @@
     "appearSection": "APPEARANCE",
     "langSection": "LANGUAGE",
     "copySection": "COPY",
-    "goWork": "Go to Work",
+    "goWork": "Go to Home",
     "goProjects": "Go to Projects",
     "goContact": "Go to Contact",
+    "goShowroom": "Go to Showroom",
     "toggleTheme": "Toggle Theme",
     "switchAr": "Switch to Arabic",
     "switchEn": "Switch to English",
@@ -112,12 +202,14 @@
   },
   "footer": {
     "name": "Younes Bouhouche",
-    "tagline": "Building for Android & the Web."
+    "tagline": "Building for Android & the Web.",
+    "wordmark": "YOUNES BOUHOUCHE",
+    "rights": "All rights reserved."
   },
   "notFound": {
     "title": "404",
-    "message": "The page you're looking for has been moved to /dev/null or never existed.",
-    "goHome": "cd ~/ (Go Home)",
-    "goProjects": "ls projects/"
+    "message": "The page you're looking for has been moved or never existed.",
+    "goHome": "Go Home",
+    "goProjects": "Browse Projects"
   }
 }

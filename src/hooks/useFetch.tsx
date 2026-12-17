@@ -4,7 +4,7 @@ import { useState } from "react";
 export default function useQueryFetch<T>(
   url: string,
   key: string,
-  map: (data: any) => T = (data) => data,
+  map: (data: unknown) => T = (data) => data as T,
   options: RequestInit = {
     method: 'GET',
     headers: {

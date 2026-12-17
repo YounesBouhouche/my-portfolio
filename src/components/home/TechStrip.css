@@ -1,0 +1,61 @@
+/* ============================================================
+   TECH LOGO STRIP — LOGOS ONLY
+   ============================================================ */
+
+.tech-strip {
+  position: relative;
+  width: 100%;
+  background: var(--theme-bg);
+  overflow: hidden;
+}
+
+.tech-strip-inner {
+  width: 100%;
+  padding-block: 1.25rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.tech-strip-marquee {
+  display: flex;
+  align-items: center;
+  gap: 4.5rem;
+  padding-inline: 2rem;
+}
+
+.tech-strip-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.tech-strip-icon {
+  height: 36px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.tech-strip-item:hover .tech-strip-icon {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.08);
+}

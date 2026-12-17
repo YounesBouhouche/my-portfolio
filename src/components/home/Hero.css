@@ -1,191 +1,248 @@
-@import "../../App.css";
+/* ============================================================
+   HERO — REFERENCE SPLIT COMPOSITION (DARK & LIGHT + RTL)
+   ============================================================ */
+
+.hero-viewport {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--theme-bg);
+}
 
 .hero-section {
-    @apply relative w-full h-[100dvh] min-h-[600px] flex items-center bg-[#0a0a0a] overflow-hidden border-b border-white/5 pt-16;
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background-color: var(--theme-bg);
+  overflow: hidden;
+  padding-top: 5.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.hero-texture-slot {
+  z-index: 1;
+}
+
+/* Diffuse blue atmospheric glow behind portrait */
+.hero-glow-orb {
+  position: absolute;
+  inset-inline-end: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(560px, 75vw);
+  height: min(560px, 75vw);
+  background: radial-gradient(
+    circle,
+    var(--theme-primary-glow) 0%,
+    var(--theme-primary-dim) 40%,
+    transparent 70%
+  );
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-portrait-wrap {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(58%, 680px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
 }
 
 .hero-bg-img {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: auto;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0.7;
-    object-fit: cover;
-    object-position: right center;
+  height: 92%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: 0.85;
 }
 
-html[lang="ar"] .hero-bg-img {
-    right: auto;
-    left: 0;
-    object-position: left center;
+html[dir="rtl"] .hero-bg-img {
+  object-position: bottom left;
 }
 
-
-/* ─── Background Grid Pattern ────────────────────────────────────────────── */
-.hero-grid-pattern {
-    @apply absolute inset-0 pointer-events-none;
-    z-index: 0;
-    background-size: 100px 100px;
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    -webkit-mask-image: linear-gradient(to left, black 20%, transparent 100%);
-    mask-image: linear-gradient(to left, black 20%, transparent 100%);
+[data-theme="light"] .hero-bg-img {
+  opacity: 0.78;
 }
 
-html[lang="ar"] .hero-grid-pattern {
-    -webkit-mask-image: linear-gradient(to right, black 20%, transparent 100%);
-    mask-image: linear-gradient(to right, black 20%, transparent 100%);
+@media (max-width: 900px) {
+  .hero-portrait-wrap {
+    width: 85%;
+    opacity: 0.35;
+  }
 }
 
-/* ─── Lighting: Multi-layer gradient overlay ─────────────────────────────── */
 .hero-gradient-overlay {
-    @apply absolute inset-0 pointer-events-none;
-    z-index: 2;
-    background:
-        /* 1. Strong left vignette — keeps text area dark & readable */
-        linear-gradient(to right, #0a0a0a 0%, rgba(10, 10, 10, 0.88) 25%, rgba(10, 10, 10, 0.4) 50%, transparent 68%),
-        /* 2. Top vignette */
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.75) 0%, transparent 20%),
-        /* 3. Bottom vignette */
-        linear-gradient(to top, rgba(10, 10, 10, 0.75) 0%, transparent 20%),
-        /* 4. Large diffuse right-side glow — color-reactive */
-        radial-gradient(ellipse 65% 80% at 72% 50%, var(--color-primary-dim) 0%, transparent 100%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    linear-gradient(
+      to right,
+      var(--theme-bg) 0%,
+      color-mix(in srgb, var(--theme-bg) 88%, transparent) 38%,
+      color-mix(in srgb, var(--theme-bg) 25%, transparent) 68%,
+      transparent 100%
+    ),
+    linear-gradient(to top, var(--theme-bg) 0%, transparent 22%);
 }
 
-html[lang="ar"] .hero-gradient-overlay {
-    background:
-        /* 1. Strong right vignette — keeps text area dark & readable */
-        linear-gradient(to left, #0a0a0a 0%, rgba(10, 10, 10, 0.88) 25%, rgba(10, 10, 10, 0.4) 50%, transparent 68%),
-        /* 2. Top vignette */
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.75) 0%, transparent 20%),
-        /* 3. Bottom vignette */
-        linear-gradient(to top, rgba(10, 10, 10, 0.75) 0%, transparent 20%),
-        /* 4. Large diffuse left-side glow — color-reactive */
-        radial-gradient(ellipse 65% 80% at 28% 50%, var(--color-primary-dim) 0%, transparent 100%);
+html[dir="rtl"] .hero-gradient-overlay {
+  background:
+    linear-gradient(
+      to left,
+      var(--theme-bg) 0%,
+      color-mix(in srgb, var(--theme-bg) 88%, transparent) 38%,
+      color-mix(in srgb, var(--theme-bg) 25%, transparent) 68%,
+      transparent 100%
+    ),
+    linear-gradient(to top, var(--theme-bg) 0%, transparent 22%);
 }
 
-/* ─── Lighting: Blurred orb hotspot behind the portrait ─────────────────── */
-.hero-glow-orb {
-    position: absolute;
-    right: 5%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 520px;
-    height: 580px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 65%);
-    filter: blur(55px);
-    pointer-events: none;
-    z-index: 1;
-    transition: background 0.8s ease;
-}
-
-html[lang="ar"] .hero-glow-orb {
-    right: auto;
-    left: 10%;
-}
-
-/* ─── Layout ─────────────────────────────────────────────────────────────── */
 .hero-container {
-    @apply container mx-auto px-6 md:px-12 relative w-full h-full flex flex-col justify-center;
-    z-index: 10;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 .hero-content-stack {
-    @apply flex flex-col items-start gap-3 max-w-4xl pb-16;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 44rem;
+}
+
+.hero-prefix-mask {
+  overflow: hidden;
+  min-height: 1.9rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
 }
 
 .hero-prefix {
-    @apply font-heading text-xs md:text-lg font-semibold tracking-wider text-gray-500 uppercase mb-2;
-    transition: opacity 0.4s ease;
+  font-family: var(--app-font-mono);
+  font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-primary);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-name {
-    @apply font-display text-[15vw] md:text-[9rem] lg:text-[11rem] leading-[0.85] tracking-tight m-0 select-none;
+html[lang="ar"] .hero-prefix {
+  letter-spacing: normal;
 }
 
-.hero-firstname,
-.hero-lastname {
-    @apply relative w-max;
-    display: flex;
+.hero-prefix--exiting {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    opacity 170ms ease-in,
+    transform 170ms ease-in;
 }
 
-/* ─── First word — uses current --color-primary ──────────────────────────── */
-.hero-firstname {
-    color: var(--color-primary);
-    transition: color 0.8s ease, transform 0.15s ease;
+.hero-prefix--entering {
+  opacity: 0;
+  transform: translateY(100%);
+  transition: none;
 }
 
-/* ─── Second word — always white ─────────────────────────────────────────── */
-.hero-lastname {
-    @apply text-white;
+@media (prefers-reduced-motion: reduce) {
+  .hero-prefix,
+  .hero-prefix--exiting,
+  .hero-prefix--entering {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
 }
 
-/* ─── Underline sweep — only fires when .typing-complete is present ──────── */
-.hero-firstname::before,
-.hero-lastname::before {
-    @apply content-[''] absolute bottom-0 md:bottom-4 -left-1 h-4 md:h-10 bg-current/20;
-    width: 0;
+/* Fixed-size container so typewriter never causes layout shift or clipping */
+.hero-headline-box {
+  width: 100%;
+  height: 8.5rem;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
 }
 
-html[lang="ar"] .hero-firstname::before,
-html[lang="ar"] .hero-lastname::before {
-    @apply left-auto right-0 -bottom-2 md:-bottom-4;
+@media (min-width: 640px) {
+  .hero-headline-box {
+    height: 10rem;
+  }
 }
 
-.hero-name.typing-complete .hero-firstname::before,
-.hero-name.typing-complete .hero-lastname::before {
-    animation: line-width-expansion 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+@media (min-width: 1024px) {
+  .hero-headline-box {
+    height: 11.5rem;
+  }
 }
 
-@keyframes line-width-expansion {
-    0% {
-        width: 0;
-    }
-
-    100% {
-        width: calc(100% + 2rem);
-    }
+.hero-headline {
+  margin: 0;
+  width: 100%;
+  font-family: var(--app-font-heading);
+  font-size: clamp(2.1rem, 5vw, 4.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--theme-text);
 }
 
-/* ─── Stat strip ─────────────────────────────────────────────────────────── */
-.hero-stats-strip {
-    @apply flex flex-col md:flex-row gap-4 md:gap-8 mt-12 font-mono text-[0.65rem] md:text-xs text-gray-400 tracking-wider;
+html[lang="ar"] .hero-headline {
+  font-size: clamp(2rem, 4.6vw, 3.85rem);
+  line-height: 1.26;
+  letter-spacing: 0;
 }
 
-.hero-stat-item {
-    @apply flex items-center gap-2;
+.hero-headline-line {
+  display: block;
+  min-height: 1.08em;
 }
 
-/* ─── CTA buttons ────────────────────────────────────────────────────────── */
+html[lang="ar"] .hero-headline-line {
+  min-height: 1.26em;
+}
+
+.hero-headline-light {
+  font-weight: 300;
+  color: var(--theme-text);
+}
+
+.hero-headline-bold {
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.hero-subtitle {
+  margin: 0 0 2rem;
+  max-width: 34rem;
+  font-family: var(--app-font-body);
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--theme-text-secondary);
+}
+
 .hero-cta-group {
-    @apply mt-12 md:mt-0 md:absolute md:bottom-24 md:right-12 z-20 flex gap-4;
-}
-
-/* ─── Bottom ribbon ──────────────────────────────────────────────────────── */
-.hero-ribbon {
-    @apply absolute bottom-0 left-0 right-0 h-20 border-t border-b border-white/5 bg-[#0d0d0f]/30 backdrop-blur-xs flex items-center overflow-hidden;
-    z-index: 30;
-}
-
-.hero-ribbon-marquee {
-    @apply flex gap-16 px-6 items-center whitespace-nowrap;
-}
-
-.hero-ribbon-link {
-    @apply inline-block hover:text-white transition-colors duration-300 font-mono text-[0.65rem] tracking-wider uppercase select-none;
-}
-
-.hero-ribbon-image {
-    @apply h-8 w-auto max-w-none opacity-60 transition-all duration-300 object-contain shrink-0;
-    filter: grayscale(100%);
-}
-
-.hero-ribbon-link:hover .hero-ribbon-image {
-    @apply opacity-100;
-    filter: grayscale(0%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }

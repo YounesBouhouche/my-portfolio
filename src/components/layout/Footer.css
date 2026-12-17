@@ -1,69 +1,87 @@
-@import '../../App.css';
+/* ============================================================
+   FOOTER — ORGANIZED FOREGROUND OVER GIANT WORDMARK
+   ============================================================ */
 
 .footer {
   position: relative;
-  background: var(--color-background);
-  padding: 3rem 1.5rem 2rem;
+  background: var(--theme-surface);
+  border-top: 1px solid var(--theme-border);
+  overflow: hidden;
 }
 
 .footer-inner {
-  max-width: 72rem;
-  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 4vw, 2.75rem);
 }
 
-.footer-panel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: 1.75rem 1.5rem;
-  background: #0f0f11;
-  --chamfer-border-color: rgba(255, 255, 255, 0.06);
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 @media (min-width: 768px) {
-  .footer-panel {
-    grid-template-columns: 1.4fr auto;
+  .footer-top {
+    flex-direction: row;
     align-items: center;
-    padding: 1.75rem 2rem;
+    gap: 2rem;
   }
 }
 
-.footer-brand {
+.footer-brand-col {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-brand {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  text-decoration: none;
 }
 
 .footer-logo-animation {
   flex-shrink: 0;
 }
 
-.footer-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.footer-name {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-}
-
 .footer-tagline {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.35);
+  margin: 0;
+  font-family: var(--app-font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--theme-text-secondary);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-nav-link {
+  font-family: var(--app-font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-link:hover {
+  color: var(--theme-primary);
 }
 
 .footer-socials {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  justify-content: center;
+  gap: 0.85rem;
 }
 
 @media (min-width: 768px) {
@@ -73,91 +91,66 @@
 }
 
 .footer-social-link {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.04);
+  width: 42px;
+  height: 42px;
+  color: var(--theme-text-secondary);
+  background: transparent;
+  border: none;
   text-decoration: none;
-  clip-path: var(--chamfered-small-shape);
-  transition: color 0.2s ease;
-  z-index: 1;
-}
-
-.footer-social-link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.08);
-  clip-path: var(--chamfered-small-border);
-  z-index: -1;
-  pointer-events: none;
-  transition: background 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-social-link:hover {
-  color: var(--color-primary);
-}
-
-.footer-social-link:hover::before {
-  background: rgba(0, 136, 193, 0.25);
-}
-
-.footer-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(0, 136, 193, 0.12);
-}
-
-@media (min-width: 640px) {
-  .footer-bottom {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-.footer-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.footer-status-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--color-primary);
-  clip-path: var(--chamfered-small-shape);
-  animation: footer-pulse 2s ease-in-out infinite;
-}
-
-@keyframes footer-pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
+  color: var(--theme-primary);
+  transform: translateY(-2px);
 }
 
 .footer-copyright {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.25);
+  font-family: var(--app-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-muted);
+  margin-top: 1rem;
+}
+
+/* ── Giant Wordmark (Background Layer) ────────────────────── */
+.footer-wordmark-wrap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  container-type: inline-size;
+  padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer-wordmark {
+  width: 100%;
+  font-family: var(--app-font-display);
+  font-size: clamp(1rem, 6.8cqw, 12rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--theme-text-muted);
+  opacity: 0.22;
+  transform: translateY(10%);
+}
+
+html[lang="ar"] .footer-wordmark {
+  font-size: clamp(1.5rem, 9.5cqw, 10rem);
+  letter-spacing: normal;
+  text-indent: 0;
+  line-height: 1.6;
 }
