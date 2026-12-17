@@ -54,24 +54,26 @@ export default function Footer() {
 
       <div className="footer-inner">
         <div className="footer-top">
-          <nav className="footer-nav" aria-label="Footer navigation">
-            <Link to="/" className="footer-nav-link">
-              {t("nav.homeLabel", "Home")}
-            </Link>
-            <Link
-              to="/projects"
-              search={{ q: "", stack: "", category: "", status: "" }}
-              className="footer-nav-link"
-            >
-              {t("nav.projectsLabel", "Projects")}
-            </Link>
-            <Link to="/contact" className="footer-nav-link">
-              {t("nav.contactLabel", "Contact")}
-            </Link>
-            <Link to="/showroom" className="footer-nav-link">
-              {t("nav.showroomLabel", "Showroom")}
-            </Link>
-          </nav>
+          <div>
+            <nav className="footer-nav" aria-label="Footer navigation">
+              <Link to="/" className="footer-nav-link">
+                {t("nav.homeLabel", "Home")}
+              </Link>
+              <Link
+                to="/projects"
+                search={{ q: "", stack: "", category: "", status: "" }}
+                className="footer-nav-link"
+              >
+                {t("nav.projectsLabel", "Projects")}
+              </Link>
+              <Link to="/contact" className="footer-nav-link">
+                {t("nav.contactLabel", "Contact")}
+              </Link>
+            </nav>
+            <p className="footer-copyright">
+              © {year} {t("footer.name")}. {t("footer.rights", "All rights reserved.")}
+            </p>
+          </div>
 
           <div className="footer-socials">
             {socials.map((s) => (
@@ -87,12 +89,6 @@ export default function Footer() {
               </a>
             ))}
           </div>
-        </div>
-
-        <div className="footer-bottom">
-          <p className="footer-copyright">
-            © {year} {t("footer.name")}. {t("footer.rights", "All rights reserved.")}
-          </p>
         </div>
       </div>
     </footer>

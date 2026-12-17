@@ -61,12 +61,12 @@
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .footer-nav-link {
   font-family: var(--app-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--theme-text-secondary);
@@ -108,23 +108,13 @@
   transform: translateY(-2px);
 }
 
-.footer-bottom {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--theme-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .footer-copyright {
   margin: 0;
   font-family: var(--app-font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--theme-text-muted);
+  margin-top: 1rem;
 }
 
 /* ── Giant Wordmark (Background Layer) ────────────────────── */
