@@ -1,14 +1,20 @@
 [
   {
+    "company": "HydraPHARM",
+    "role": "Intern",
+    "date": "Sept. 2026",
+    "description": "Worked on a project to develop a web application for managing "
+  },
+  {
     "company": "AlphaBit Club",
     "role": "Member",
-    "date": "Sept. 2024 -- Present",
+    "date": "Sept. 2024 - Present",
     "description": "Involved in the club centered around Competitive Programming"
   },
   {
     "company": "GDSC Sidi Bel Abbes",
     "role": "Member",
-    "date": "Sept. 2023 -- May 2024",
+    "date": "Sept. 2023 - May 2024",
     "description": "Involved in the club centered around Competitive Programming"
   }
 ]

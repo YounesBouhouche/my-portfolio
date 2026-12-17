@@ -5,6 +5,8 @@ import "./WhyPartnerSection.css";
 const cards = [
   {
     id: "partner-1",
+    variant: "1",
+    textFirst: false,
     titleKey: "whyPartner.card1.title",
     descKey: "whyPartner.card1.desc",
     defaultTitle: "Native Android & KMP Craft",
@@ -13,6 +15,8 @@ const cards = [
   },
   {
     id: "partner-2",
+    variant: "2",
+    textFirst: false,
     titleKey: "whyPartner.card2.title",
     descKey: "whyPartner.card2.desc",
     defaultTitle: "Full-Stack Web Precision",
@@ -21,6 +25,8 @@ const cards = [
   },
   {
     id: "partner-3",
+    variant: "3",
+    textFirst: false,
     titleKey: "whyPartner.card3.title",
     descKey: "whyPartner.card3.desc",
     defaultTitle: "Maintainable Systems",
@@ -29,6 +35,8 @@ const cards = [
   },
   {
     id: "partner-4",
+    variant: "4",
+    textFirst: true,
     titleKey: "whyPartner.card4.title",
     descKey: "whyPartner.card4.desc",
     defaultTitle: "Bilingual & Accessible UX",
@@ -43,7 +51,7 @@ export default function WhyPartnerSection() {
   const gridRef = useScrollReveal<HTMLDivElement>({ stagger: true });
 
   return (
-    <section className="py-14 md:py-16 bg-background" id="why-partner">
+    <section className="py-14 md:py-20 bg-background" id="why-partner">
       <div className="max-w-7xl mx-auto px-5 md:px-12">
         <div className="text-center max-w-2xl mx-auto mb-10 reveal-ready" ref={headerRef}>
           <span className="section-eyebrow mb-3">
@@ -57,7 +65,12 @@ export default function WhyPartnerSection() {
 
         <div className="partner-grid reveal-stagger" ref={gridRef}>
           {cards.map((card) => (
-            <article key={card.id} className="partner-card reveal-ready">
+            <article
+              key={card.id}
+              className={`partner-card partner-card--${card.variant}${
+                card.textFirst ? " partner-card--text-top" : ""
+              } reveal-ready`}
+            >
               <div className="partner-card-glow" aria-hidden="true" />
 
               {/* Empty illustration/vector placeholder container */}

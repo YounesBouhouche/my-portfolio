@@ -1,16 +1,37 @@
 /* ============================================================
-   WHY PARTNER WITH ME — 2x2 GRID WITH EMPTY ILLUSTRATION HOOKS
+   WHY PARTNER WITH ME — ASYMMETRIC BENTO GRID & DIRECTIONAL GLOWS
    ============================================================ */
 
 .partner-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .partner-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(112px, auto));
+  }
+
+  .partner-card--1 {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .partner-card--2 {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .partner-card--3 {
+    grid-column: 1;
+    grid-row: 4 / span 2;
+  }
+
+  .partner-card--4 {
+    grid-column: 2;
+    grid-row: 3 / span 3;
   }
 }
 
@@ -21,26 +42,97 @@
   justify-content: space-between;
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  min-height: 290px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  min-height: 230px;
   overflow: hidden;
   transition: border-color 0.25s ease;
+}
+
+[data-theme="dark"] .partner-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.partner-card--text-top {
+  flex-direction: column-reverse;
 }
 
 .partner-card:hover {
   border-color: var(--theme-primary);
 }
 
+/* Directional ambient blue glows matching the reference bento lighting */
 .partner-card-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    var(--theme-card-glow) 0%,
-    transparent 70%
-  );
   pointer-events: none;
   z-index: 0;
+}
+
+[data-theme="light"] .partner-card-glow {
+  opacity: 0.65;
+}
+
+.partner-card--1 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 85% 95% at 80% 14%,
+    color-mix(in srgb, var(--theme-primary) 34%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 13%, transparent) 44%,
+    transparent 76%
+  );
+}
+
+.partner-card--2 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 90% 85% at 72% 18%,
+    color-mix(in srgb, var(--theme-primary) 26%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 10%, transparent) 45%,
+    transparent 76%
+  );
+}
+
+.partner-card--3 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 82% 85% at 50% 6%,
+    color-mix(in srgb, var(--theme-primary) 24%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 9%, transparent) 48%,
+    transparent 78%
+  );
+}
+
+.partner-card--4 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 95% 95% at 86% 88%,
+    color-mix(in srgb, var(--theme-primary) 36%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 14%, transparent) 45%,
+    transparent 78%
+  );
+}
+
+html[dir="rtl"] .partner-card--1 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 85% 95% at 20% 14%,
+    color-mix(in srgb, var(--theme-primary) 34%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 13%, transparent) 44%,
+    transparent 76%
+  );
+}
+
+html[dir="rtl"] .partner-card--2 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 90% 85% at 28% 18%,
+    color-mix(in srgb, var(--theme-primary) 26%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 10%, transparent) 45%,
+    transparent 76%
+  );
+}
+
+html[dir="rtl"] .partner-card--4 .partner-card-glow {
+  background: radial-gradient(
+    ellipse 95% 95% at 14% 88%,
+    color-mix(in srgb, var(--theme-primary) 36%, transparent) 0%,
+    color-mix(in srgb, var(--theme-primary) 14%, transparent) 45%,
+    transparent 78%
+  );
 }
 
 /* Empty placeholder container reserved for user-provided illustrations */
@@ -48,23 +140,32 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: 150px;
-  margin-bottom: 1.5rem;
-  border: 1px dashed var(--theme-border);
-  background: color-mix(in srgb, var(--theme-bg) 45%, transparent);
+  flex: 1;
+  min-height: 110px;
+}
+
+.partner-card--1 .partner-illustration-slot,
+.partner-card--4 .partner-illustration-slot {
+  min-height: 190px;
 }
 
 .partner-card-body {
   position: relative;
   z-index: 1;
+  padding-top: 1rem;
+}
+
+.partner-card--text-top .partner-card-body {
+  padding-top: 0;
+  padding-bottom: 1rem;
 }
 
 .partner-card-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   font-family: var(--app-font-heading);
-  font-size: 1.2rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.3rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--theme-text);
 }
 
@@ -72,6 +173,7 @@
   margin: 0;
   font-family: var(--app-font-body);
   font-size: 0.875rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--theme-text-muted);
+  max-width: 48ch;
 }

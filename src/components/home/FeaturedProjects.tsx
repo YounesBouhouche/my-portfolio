@@ -25,7 +25,7 @@ export default function FeaturedProjects({
     .slice(0, 4);
 
   return (
-    <section className="py-14 md:py-16 bg-background" id="projects">
+    <section className="py-14 md:py-29 bg-background" id="projects">
       <div className="max-w-7xl mx-auto px-5 md:px-12">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 md:mb-10 reveal-ready"
