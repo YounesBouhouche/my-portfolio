@@ -37,8 +37,10 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
-      <TechStrip />
+      <div className="hero-viewport">
+        <Hero />
+        <TechStrip />
+      </div>
 
       <main>
         <FeaturedProjects

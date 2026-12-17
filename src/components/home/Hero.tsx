@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useTypewriter } from "../../hooks/useTypewriter";
@@ -10,6 +11,26 @@ export default function Hero() {
   const portraitOffset = useParallax(0.14);
   const { displayedFirst, displayedSecond, prefix, cursorOn, isTypingComplete } =
     useTypewriter();
+
+  const [displayedPrefix, setDisplayedPrefix] = useState(prefix);
+  const [prefixPhase, setPrefixPhase] = useState<"idle" | "exiting" | "entering">("idle");
+
+  useEffect(() => {
+    if (prefix === displayedPrefix) return;
+
+    setPrefixPhase("exiting");
+    const exitTimer = window.setTimeout(() => {
+      setDisplayedPrefix(prefix);
+      setPrefixPhase("entering");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setPrefixPhase("idle");
+        });
+      });
+    }, 180);
+
+    return () => window.clearTimeout(exitTimer);
+  }, [prefix, displayedPrefix]);
 
   return (
     <section className="hero-section">
@@ -39,10 +60,11 @@ export default function Hero() {
 
       <div className="hero-container">
         <div className="hero-content-stack">
-          {/* Fixed-height mono prefix */}
-          <div className="hero-prefix" aria-live="polite">
-            <span className="hero-prefix-dot" aria-hidden="true" />
-            <span>{prefix}</span>
+          {/* Sliding up/down + fade in/out prefix label */}
+          <div className="hero-prefix-mask" aria-live="polite">
+            <div className={`hero-prefix hero-prefix--${prefixPhase}`}>
+              {displayedPrefix}
+            </div>
           </div>
 
           {/* Fixed-size typewriter headline container — separate lines, zero layout shift */}

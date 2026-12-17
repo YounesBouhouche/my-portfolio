@@ -357,6 +357,12 @@ html[lang="ar"] .section-heading {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
+.tech-chip--primary {
+  background-color: var(--theme-primary);
+  border-color: var(--theme-primary);
+  color: var(--theme-primary-ink);
+}
+
 .tech-chip--accent {
   background-color: var(--theme-primary-dim);
   border-color: var(--theme-primary-glow);

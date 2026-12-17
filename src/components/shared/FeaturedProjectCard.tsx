@@ -86,14 +86,14 @@ export default function FeaturedProjectCard({
 
         <div className="fpc-footer">
           <div className="fpc-tags">
-            {technologies.slice(0, 3).map((tech) => (
-              <span key={tech} className="tech-chip">
+            {technologies.slice(0, 2).map((tech, idx) => (
+              <span
+                key={tech}
+                className={`tech-chip${idx === 0 ? " tech-chip--primary" : ""}`}
+              >
                 {tech}
               </span>
             ))}
-            {technologies.length > 3 && (
-              <span className="tech-chip">+{technologies.length - 3}</span>
-            )}
           </div>
 
           <span className="fpc-arrow-btn" aria-hidden="true">
