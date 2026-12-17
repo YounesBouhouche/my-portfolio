@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import LogoAnimation from "../shared/LogoAnimation";
 import "./Footer.css";
 
 const socials = [
@@ -55,13 +54,6 @@ export default function Footer() {
 
       <div className="footer-inner">
         <div className="footer-top">
-          <div className="footer-brand-col">
-            <Link to="/" className="footer-brand" aria-label="Home">
-              <LogoAnimation size={40} className="footer-logo-animation" />
-            </Link>
-            <p className="footer-tagline">{t("footer.tagline")}</p>
-          </div>
-
           <nav className="footer-nav" aria-label="Footer navigation">
             <Link to="/" className="footer-nav-link">
               {t("nav.homeLabel", "Home")}
