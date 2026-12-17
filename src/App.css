@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./styles/fonts.css";
 
 /* ============================================================
    THEME TOKENS — DARK PRIMARY + LIGHT MODE
@@ -30,7 +29,7 @@
   --theme-nav-bg: rgba(9, 9, 11, 0.8);
   --theme-overlay: rgba(9, 9, 11, 0.86);
   --theme-card-glow: rgba(0, 136, 193, 0.24);
-  --theme-wordmark: rgba(255, 255, 255, 0.92);
+  --theme-wordmark: rgba(255, 255, 255, 0.1);
   --theme-contrib-0: #16161b;
   --theme-error: #ef4444;
   --theme-success: #22c55e;
