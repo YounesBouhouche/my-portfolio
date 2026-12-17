@@ -1,61 +1,19 @@
 /* ============================================================
-   MILESTONES SECTION — PORTRAIT + HAIRLINE TIMELINE
+   MILESTONES SECTION — FULL-WIDTH HAIRLINE TIMELINE
    ============================================================ */
 
-.milestones-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .milestones-grid {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 4rem;
-  }
-}
-
-.milestones-portrait-frame {
-  position: relative;
-  aspect-ratio: 4 / 4.4;
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border);
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.milestones-portrait-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 75% 75% at 50% 45%,
-    var(--theme-primary-glow) 0%,
-    var(--theme-primary-dim) 45%,
-    transparent 75%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.milestones-portrait-img {
-  position: relative;
-  z-index: 2;
-  width: 88%;
-  height: 92%;
-  object-fit: contain;
-  object-position: bottom center;
-  will-change: transform;
+.milestones-timeline {
+  width: 100%;
 }
 
 .milestones-list {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .milestone-item {
+  width: 100%;
   padding-block: 1.75rem;
   border-bottom: 1px solid var(--theme-border);
 }
