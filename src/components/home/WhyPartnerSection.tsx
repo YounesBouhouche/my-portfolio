@@ -43,9 +43,9 @@ export default function WhyPartnerSection() {
   const gridRef = useScrollReveal<HTMLDivElement>({ stagger: true });
 
   return (
-    <section className="py-20 md:py-28 bg-background border-t border-border" id="why-partner">
+    <section className="py-12 md:py-16 bg-background" id="why-partner">
       <div className="max-w-7xl mx-auto px-5 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal-ready" ref={headerRef}>
+        <div className="text-center max-w-2xl mx-auto mb-10 reveal-ready" ref={headerRef}>
           <span className="section-eyebrow mb-3">
             {t("whyPartner.eyebrow", "Engineering Principles")}
           </span>

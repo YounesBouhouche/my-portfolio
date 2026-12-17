@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import useQueryFetch from "../../hooks/useFetch";
 import type { Experience } from "../../types/Experience";
-import type { Education } from "../../types/Education";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useElementParallax } from "../../hooks/useParallax";
 import LoadingContainer from "../shared/LoadingContainer";
@@ -23,10 +22,6 @@ export default function MilestonesSection() {
     "/db/experience.json",
     "experience"
   );
-  const [education, eduError, eduLoading] = useQueryFetch<Education[]>(
-    "/db/education.json",
-    "education"
-  );
 
   const headerRef = useScrollReveal<HTMLDivElement>();
   const portraitWrapRef = useRef<HTMLDivElement>(null);
@@ -39,26 +34,16 @@ export default function MilestonesSection() {
       title: `${exp.company} — ${exp.role}`,
       subtitle: t("milestones.experienceTag", "Experience"),
       description: exp.description,
-    })),
-    ...(education || []).map((edu) => ({
-      kind: "education" as const,
-      date: edu.date,
-      title: edu.school,
-      subtitle: edu.degree,
-      description: edu.details,
-    })),
+    }))
   ];
-
-  const isLoading = expLoading || eduLoading;
-  const error = expError || eduError;
 
   return (
     <section
-      className="py-20 md:py-28 bg-background border-t border-border"
+      className="py-12 md:py-16 bg-background"
       id="milestones"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-16 reveal-ready" ref={headerRef}>
+        <div className="text-center max-w-2xl mx-auto mb-10 reveal-ready" ref={headerRef}>
           <span className="section-eyebrow mb-3">
             {t("milestones.eyebrow", "Experience & Education")}
           </span>
@@ -86,7 +71,7 @@ export default function MilestonesSection() {
           {/* Hairline-divided timeline column */}
           <div className="milestones-timeline">
             <LoadingContainer
-              data={[entries.length > 0 ? entries : null, error, isLoading && entries.length === 0]}
+              data={[entries.length > 0 ? entries : null, expError, expLoading && entries.length === 0]}
               size={80}
             >
               {(items) => (

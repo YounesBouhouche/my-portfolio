@@ -6,16 +6,10 @@ import "./NavBar.css";
 import { useTranslation } from "react-i18next";
 
 const navLinks = [
-  { key: "home", url: "/" },
-  { key: "projects", url: "/projects" },
-  { key: "contact", url: "/contact" },
+  { key: "home", labelKey: "nav.homeLabel", fallback: "Home", url: "/" },
+  { key: "projects", labelKey: "nav.projectsLabel", fallback: "Projects", url: "/projects" },
+  { key: "contact", labelKey: "nav.contactLabel", fallback: "Contact", url: "/contact" },
 ];
-
-function splitNavLabel(raw: string): { num: string | null; text: string } {
-  const idx = raw.indexOf("/");
-  if (idx === -1) return { num: null, text: raw };
-  return { num: raw.slice(0, idx), text: raw.slice(idx + 1) };
-}
 
 export default function NavBar() {
   const { theme, toggleTheme, locale, setLocale, toggleCommandPalette } = useAppContext();
@@ -42,7 +36,6 @@ export default function NavBar() {
     };
   }, [isMobileMenuOpen]);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [currentPath]);
@@ -66,11 +59,10 @@ export default function NavBar() {
             <span className="nav-brand-name">{t("footer.name", "Younes Bouhouche")}</span>
           </Link>
 
-          {/* Center: Nav Links */}
+          {/* Center: Nav Links (no numbers) */}
           <ul className="nav-links" role="list">
             {navLinks.map((link) => {
               const active = isActive(link.url);
-              const { num, text } = splitNavLabel(t("nav." + link.key));
               return (
                 <li key={link.url} className="nav-item">
                   <Link
@@ -78,15 +70,14 @@ export default function NavBar() {
                     className={`nav-link${active ? " nav-link--active" : ""}`}
                     aria-current={active ? "page" : undefined}
                   >
-                    {num && <span className="nav-link-num">{num}</span>}
-                    <span className="nav-link-label">{text}</span>
+                    <span className="nav-link-label">{t(link.labelKey, link.fallback)}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          {/* End: Controls + Primary CTA */}
+          {/* End: Controls + Primary CTA + Download CV */}
           <div className="nav-controls">
             <button
               type="button"
@@ -133,6 +124,15 @@ export default function NavBar() {
               {t("hero.cta", "Get in touch")}
             </Link>
 
+            <a
+              href="/assets/cv/document.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="nav-cv hidden md:inline-flex"
+            >
+              {t("hero.cvButton", "Download CV")}
+            </a>
+
             <button
               type="button"
               className={`nav-hamburger${isMobileMenuOpen ? " open" : ""}`}
@@ -159,7 +159,6 @@ export default function NavBar() {
         <ul className="nav-mobile-links" role="list">
           {navLinks.map((link) => {
             const active = isActive(link.url);
-            const { num, text } = splitNavLabel(t("nav." + link.key));
             return (
               <li key={link.url}>
                 <Link
@@ -168,8 +167,7 @@ export default function NavBar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                 >
-                  {num && <span className="nav-mobile-num">{num}</span>}
-                  <span>{text}</span>
+                  <span>{t(link.labelKey, link.fallback)}</span>
                 </Link>
               </li>
             );
@@ -193,13 +191,24 @@ export default function NavBar() {
             {theme === "dark" ? t("nav.lightMode", "Light") : t("nav.darkMode", "Dark")}
           </button>
         </div>
-        <Link
-          to="/contact"
-          className="btn-solid w-full mt-4"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {t("hero.cta", "Get in touch")}
-        </Link>
+        <div className="flex flex-col gap-3 mt-4">
+          <Link
+            to="/contact"
+            className="btn-solid w-full"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            {t("hero.cta", "Get in touch")}
+          </Link>
+          <a
+            href="/assets/cv/document.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-ghost w-full"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            {t("hero.cvButton", "Download CV")}
+          </a>
+        </div>
       </div>
     </>
   );

@@ -97,26 +97,24 @@
 .footer-socials {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 1.15rem;
 }
 
 .footer-social-link {
-  width: 38px;
-  height: 38px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0.2rem;
   color: var(--theme-text-secondary);
-  background: var(--theme-bg);
-  border: 1px solid var(--theme-border);
+  background: transparent;
+  border: none;
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-social-link:hover {
   color: var(--theme-primary);
-  border-color: var(--theme-primary);
-  background: var(--theme-primary-dim);
+  transform: translateY(-1px);
 }
 
 .footer-copyright {

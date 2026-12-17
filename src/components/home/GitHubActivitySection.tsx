@@ -53,14 +53,11 @@ export default function GitHubActivitySection() {
   }, [data]);
 
   return (
-    <section className="py-16 md:py-20 bg-background-alt border-t border-border" id="github-activity">
+    <section className="py-10 md:py-14 bg-background" id="github-activity">
       <div className="max-w-7xl mx-auto px-5 md:px-12 reveal-ready" ref={revealRef}>
         <div className="gh-card">
           <div className="gh-header">
             <div>
-              <span className="section-eyebrow mb-2">
-                {t("github.eyebrow", "Open Source Activity")}
-              </span>
               <h2 className="gh-title">
                 {t("github.headingPrefix", "GitHub")}{" "}
                 <strong>{t("github.headingStrong", "Contributions")}</strong>

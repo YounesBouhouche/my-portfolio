@@ -160,8 +160,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--app-font-mono);
-  font-size: 0.7rem;
+  font-family: var(--app-font-body);
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;

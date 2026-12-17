@@ -21,7 +21,7 @@ export default function CtaBand() {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-background border-t border-border">
+    <section className="py-12 md:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-5 md:px-12 reveal-ready" ref={revealRef}>
         <div className="cta-band">
           <TextureHook slot="cta-band" />
