@@ -64,6 +64,10 @@
   padding-top: 0.25rem;
 }
 
+.milestone-item:last-child {
+  border-bottom: none;
+}
+
 .milestone-meta {
   display: flex;
   flex-wrap: wrap;
