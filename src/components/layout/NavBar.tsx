@@ -120,15 +120,11 @@ export default function NavBar() {
               )}
             </button>
 
-            <Link to="/contact" className="nav-cta hidden md:inline-flex">
-              {t("hero.cta", "Get in touch")}
-            </Link>
-
             <a
               href="/assets/cv/document.pdf"
               target="_blank"
               rel="noreferrer"
-              className="nav-cv hidden md:inline-flex"
+              className="nav-cta hidden md:inline-flex"
             >
               {t("hero.cvButton", "Download CV")}
             </a>

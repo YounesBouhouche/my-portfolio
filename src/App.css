@@ -83,9 +83,9 @@
 }
 
 html[lang="ar"] {
-  --app-font-display: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
-  --app-font-heading: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
-  --app-font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --app-font-display: 'thmanyah serif display', 'Satoshi', system-ui, sans-serif;
+  --app-font-heading: '29LT Bukra Bold', 'Satoshi', system-ui, sans-serif;
+  --app-font-body: 'thmanyah sans', 'Inter', system-ui, sans-serif;
   --app-font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', monospace;
 }
 
